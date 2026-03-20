@@ -1,0 +1,580 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="cafe_world">
+
+    <!-- ===== GZ Sim 7 required plugins ===== -->
+    <plugin
+      filename="gz-sim-physics-system"
+      name="gz::sim::systems::Physics">
+    </plugin>
+    <plugin
+      filename="gz-sim-user-commands-system"
+      name="gz::sim::systems::UserCommands">
+    </plugin>
+    <plugin
+      filename="gz-sim-scene-broadcaster-system"
+      name="gz::sim::systems::SceneBroadcaster">
+    </plugin>
+    <plugin
+      filename="gz-sim-sensors-system"
+      name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin
+      filename="gz-sim-contact-system"
+      name="gz::sim::systems::Contact">
+    </plugin>
+
+    <!-- ===== Physics & Environment ===== -->
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <gravity>0 0 -9.8</gravity>
+
+    <!-- ===== Lighting ===== -->
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <!-- ===== Ground Plane ===== -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>100</mu>
+                <mu2>50</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+          <material>
+              <ambient>0.7 0.7 0.7 1</ambient>
+              <diffuse>0.7 0.7 0.7 1</diffuse>
+            </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ===================================================== -->
+    <!--                  CAFE BOUNDARY WALLS                  -->
+    <!-- ===================================================== -->
+
+    <!-- North wall -->
+    <model name="wall_north">
+      <static>true</static>
+      <pose>0 5 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>10 0.2 1</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>10 0.2 1</size></box></geometry>
+          <material>
+              <ambient>0.55 0.35 0.15 1</ambient>
+              <diffuse>0.55 0.35 0.15 1</diffuse>
+            </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- South wall -->
+    <model name="wall_south">
+      <static>true</static>
+      <pose>0 -5 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>10 0.2 1</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>10 0.2 1</size></box></geometry>
+          <material>
+              <ambient>0.55 0.35 0.15 1</ambient>
+              <diffuse>0.55 0.35 0.15 1</diffuse>
+            </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- East wall -->
+    <model name="wall_east">
+      <static>true</static>
+      <pose>5 0 0.5 0 0 1.5708</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>10 0.2 1</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>10 0.2 1</size></box></geometry>
+          <material>
+              <ambient>0.55 0.35 0.15 1</ambient>
+              <diffuse>0.55 0.35 0.15 1</diffuse>
+            </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- West wall -->
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-5 0 0.5 0 0 1.5708</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>10 0.2 1</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>10 0.2 1</size></box></geometry>
+          <material>
+              <ambient>0.55 0.35 0.15 1</ambient>
+              <diffuse>0.55 0.35 0.15 1</diffuse>
+            </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Kitchen divider wall (partial – leaves a passage gap) -->
+    <model name="kitchen_wall_left">
+      <static>true</static>
+      <!-- Left portion of the kitchen divider -->
+      <pose>-3.5 1.5 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>3 0.2 1</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>3 0.2 1</size></box></geometry>
+          <material>
+              <ambient>0.65 0.45 0.20 1</ambient>
+              <diffuse>0.65 0.45 0.20 1</diffuse>
+            </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="kitchen_wall_right">
+      <static>true</static>
+      <!-- Right portion of the kitchen divider (gap between -2 and +2 = 1 m passage) -->
+      <pose>3.5 1.5 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>3 0.2 1</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>3 0.2 1</size></box></geometry>
+          <material>
+              <ambient>0.65 0.45 0.20 1</ambient>
+              <diffuse>0.65 0.45 0.20 1</diffuse>
+            </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ===================================================== -->
+    <!--                   KITCHEN ZONE  (y > 1.5)             -->
+    <!-- ===================================================== -->
+
+    <!-- Kitchen counter / serving station -->
+    <model name="kitchen_counter">
+      <static>true</static>
+      <pose>0 4 0.45 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>3 0.6 0.9</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>3 0.6 0.9</size></box></geometry>
+          <material>
+              <ambient>0.7 0.7 0.7 1</ambient>
+              <diffuse>0.7 0.7 0.7 1</diffuse>
+            </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Kitchen counter top surface marker (bright colour) -->
+    <model name="kitchen_counter_top">
+      <static>true</static>
+      <pose>0 4 0.91 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>3 0.6 0.02</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>3 0.6 0.02</size></box></geometry>
+          <material>
+            <ambient>0.8 0.5 0.1 1</ambient>
+            <diffuse>0.8 0.5 0.1 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Kitchen waypoint marker (small cylinder on floor) -->
+    <model name="kitchen_waypoint_marker">
+      <static>true</static>
+      <pose>0 2.0 -0.005 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.15</radius><length>0.04</length></cylinder></geometry>
+          <material>
+            <ambient>1 0.6 0 1</ambient>
+            <diffuse>1 0.6 0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ===================================================== -->
+    <!--               DINING ZONE  (y < 1.5)                  -->
+    <!-- ===================================================== -->
+
+    <!--  TABLE 1  (left side) -->
+    <model name="table1">
+      <static>true</static>
+      <pose>-3 -1.5 0.38 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.9 0.9 0.75</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.9 0.9 0.75</size></box></geometry>
+          <material>
+              <ambient>0.55 0.35 0.15 1</ambient>
+              <diffuse>0.55 0.35 0.15 1</diffuse>
+            </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Table 1 top -->
+    <model name="table1_top">
+      <static>true</static>
+      <pose>-3 -1.5 0.76 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.95 0.95 0.04</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.95 0.95 0.04</size></box></geometry>
+          <material>
+            <ambient>0.55 0.27 0.07 1</ambient>
+            <diffuse>0.55 0.27 0.07 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Table 1 label plate (floor marker) -->
+    <model name="table1_waypoint_marker">
+      <static>true</static>
+      <pose>-3 0.5 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.15</radius><length>0.04</length></cylinder></geometry>
+          <material>
+            <ambient>0.2 0.8 0.2 1</ambient>
+            <diffuse>0.2 0.8 0.2 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Chairs around table 1 -->
+    <model name="chair1a">
+      <static>true</static>
+      <pose>-3 -0.9 0.22 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.4 0.4 0.44</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.4 0.4 0.44</size></box></geometry>
+          <material><ambient>0.4 0.2 0.05 1</ambient><diffuse>0.4 0.2 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="chair1b">
+      <static>true</static>
+      <pose>-3 -2.1 0.22 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.4 0.4 0.44</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.4 0.4 0.44</size></box></geometry>
+          <material><ambient>0.4 0.2 0.05 1</ambient><diffuse>0.4 0.2 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!--  TABLE 2  (centre) -->
+    <model name="table2">
+      <static>true</static>
+      <pose>0 -1.5 0.38 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.9 0.9 0.75</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.9 0.9 0.75</size></box></geometry>
+          <material>
+              <ambient>0.55 0.35 0.15 1</ambient>
+              <diffuse>0.55 0.35 0.15 1</diffuse>
+            </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="table2_top">
+      <static>true</static>
+      <pose>0 -1.5 0.76 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.95 0.95 0.04</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.95 0.95 0.04</size></box></geometry>
+          <material>
+            <ambient>0.55 0.27 0.07 1</ambient>
+            <diffuse>0.55 0.27 0.07 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="table2_waypoint_marker">
+      <static>true</static>
+      <pose>0 0.5 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.15</radius><length>0.04</length></cylinder></geometry>
+          <material>
+            <ambient>0.2 0.8 0.2 1</ambient>
+            <diffuse>0.2 0.8 0.2 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="chair2a">
+      <static>true</static>
+      <pose>0 -0.9 0.22 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.4 0.4 0.44</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.4 0.4 0.44</size></box></geometry>
+          <material><ambient>0.4 0.2 0.05 1</ambient><diffuse>0.4 0.2 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="chair2b">
+      <static>true</static>
+      <pose>0 -2.1 0.22 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.4 0.4 0.44</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.4 0.4 0.44</size></box></geometry>
+          <material><ambient>0.4 0.2 0.05 1</ambient><diffuse>0.4 0.2 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!--  TABLE 3  (right side) -->
+    <model name="table3">
+      <static>true</static>
+      <pose>3 -1.5 0.38 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.9 0.9 0.75</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.9 0.9 0.75</size></box></geometry>
+          <material>
+              <ambient>0.55 0.35 0.15 1</ambient>
+              <diffuse>0.55 0.35 0.15 1</diffuse>
+            </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="table3_top">
+      <static>true</static>
+      <pose>3 -1.5 0.76 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.95 0.95 0.04</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.95 0.95 0.04</size></box></geometry>
+          <material>
+            <ambient>0.55 0.27 0.07 1</ambient>
+            <diffuse>0.55 0.27 0.07 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="table3_waypoint_marker">
+      <static>true</static>
+      <pose>3 0.5 0.001 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.15</radius><length>0.04</length></cylinder></geometry>
+          <material>
+            <ambient>0.2 0.8 0.2 1</ambient>
+            <diffuse>0.2 0.8 0.2 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="chair3a">
+      <static>true</static>
+      <pose>3 -0.9 0.22 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.4 0.4 0.44</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.4 0.4 0.44</size></box></geometry>
+          <material><ambient>0.4 0.2 0.05 1</ambient><diffuse>0.4 0.2 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="chair3b">
+      <static>true</static>
+      <pose>3 -2.1 0.22 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.4 0.4 0.44</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.4 0.4 0.44</size></box></geometry>
+          <material><ambient>0.4 0.2 0.05 1</ambient><diffuse>0.4 0.2 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ===================================================== -->
+    <!--                   HOME POSITION                        -->
+    <!-- ===================================================== -->
+
+
+    <!-- Home position — visual only, no collision so robot drives through freely -->
+    <model name="home_marker">
+      <static>true</static>
+      <pose>0 -4 -0.005 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <cylinder><radius>0.3</radius><length>0.002</length></cylinder>
+          </geometry>
+          <material>
+            <ambient>0 0 1 1</ambient>
+            <diffuse>0 0 1 1</diffuse>
+          </material>
+        </visual>
+        <!-- NO collision block — robot passes over freely -->
+      </link>
+    </model>
+
+
+
+
+    <!-- ===================================================== -->
+    <!--          DECORATIVE / FUNCTIONAL PROPS                -->
+    <!-- ===================================================== -->
+
+    <!-- Reception / host desk (near entrance south wall) -->
+    <model name="host_desk">
+      <static>true</static>
+      <pose>-4 -4.3 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.2 0.5 0.8</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.2 0.5 0.8</size></box></geometry>
+          <material>
+              <ambient>0.65 0.45 0.20 1</ambient>
+              <diffuse>0.65 0.45 0.20 1</diffuse>
+            </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Decorative plant (cylinder + sphere) – corner deco -->
+    <model name="plant_pot_ne">
+      <static>true</static>
+      <pose>4.5 4.5 0.2 0 0 0</pose>
+      <link name="link">
+        <visual name="pot_visual">
+          <geometry><cylinder><radius>0.12</radius><length>0.4</length></cylinder></geometry>
+          <material><ambient>0.6 0.3 0.1 1</ambient><diffuse>0.6 0.3 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="plant_ne">
+      <static>true</static>
+      <pose>4.5 4.5 0.55 0 0 0</pose>
+      <link name="link">
+        <visual name="plant_visual">
+          <geometry><sphere><radius>0.22</radius></sphere></geometry>
+          <material><ambient>0.1 0.6 0.1 1</ambient><diffuse>0.1 0.6 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="plant_pot_nw">
+      <static>true</static>
+      <pose>-4.5 4.5 0.2 0 0 0</pose>
+      <link name="link">
+        <visual name="pot_visual">
+          <geometry><cylinder><radius>0.12</radius><length>0.4</length></cylinder></geometry>
+          <material><ambient>0.6 0.3 0.1 1</ambient><diffuse>0.6 0.3 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="plant_nw">
+      <static>true</static>
+      <pose>-4.5 4.5 0.55 0 0 0</pose>
+      <link name="link">
+        <visual name="plant_visual">
+          <geometry><sphere><radius>0.22</radius></sphere></geometry>
+          <material><ambient>0.1 0.6 0.1 1</ambient><diffuse>0.1 0.6 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

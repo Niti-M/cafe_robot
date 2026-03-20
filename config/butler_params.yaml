@@ -1,0 +1,10 @@
+butler_node:
+  ros__parameters:
+    timeout_sec: 15.0
+
+    waypoints:
+      home:    [0.0,  -4.0,  1.5708]   # facing +Y (toward kitchen)
+      kitchen: [0.0,   2.0,  1.5708]   # facing +Y (toward counter)
+      table1:  [-3.0,  0.5, -1.5708]   # facing -Y (toward table)
+      table2:  [0.0,   0.5, -1.5708]   # facing -Y (toward table)
+      table3:  [3.0,   0.5, -1.5708]   # facing -Y (toward table)

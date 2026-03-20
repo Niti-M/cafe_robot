@@ -1,0 +1,311 @@
+<?xml version="1.0"?>
+<robot name="robot">
+
+<material name="Blue">  <color rgba="0 0 1 1"/></material>
+<material name="Black"> <color rgba="0 0 0 1"/></material>
+<material name="Yellow"><color rgba="1 1 0 1"/></material>
+
+<link name="base_footprint"/>
+
+<link name="base_link">
+  <inertial>
+    <origin xyz="0.004826 0.000062 0.05" rpy="0 0 0"/>
+    <mass value="12.409"/>
+    <inertia ixx="0.206129" ixy="-0.000016" ixz="0.003476"
+                             iyy="0.199457"  iyz="0.000076"
+                                             izz="0.073539"/>
+  </inertial>
+  <visual>
+    <geometry>
+      <mesh filename="package://cafe_robot/meshes/cafe_robot.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <origin xyz="0.0 0.0 0.03" rpy="0.0 0.0 0.0"/>
+    <material name="Blue"/>
+  </visual>
+  <collision>
+    <geometry>
+      <mesh filename="package://cafe_robot/meshes/cafe_robot.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <origin xyz="0.0 0.0 0.03" rpy="0.0 0.0 0.0"/>
+  </collision>
+</link>
+
+<link name="cyl_right_link">
+  <inertial>
+    <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+    <mass value="0.05"/>
+    <inertia ixx="0.0000025" ixy="0.0" ixz="0.0"
+                             iyy="0.0000163" iyz="0.0"
+                                             izz="0.0000163"/>
+  </inertial>
+  <visual>
+    <geometry><cylinder radius="0.01" length="0.06"/></geometry>
+    <origin xyz="0.0 0.0 0.0" rpy="1.5708 0.0 0.0"/>
+    <material name="Yellow"/>
+  </visual>
+  <collision>
+    <geometry><cylinder radius="0.01" length="0.06"/></geometry>
+    <origin xyz="0.0 0.0 0.0" rpy="1.5708 0.0 0.0"/>
+  </collision>
+</link>
+
+<link name="cyl_left_link">
+  <inertial>
+    <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+    <mass value="0.05"/>
+    <inertia ixx="0.0000025" ixy="0.0" ixz="0.0"
+                             iyy="0.0000163" iyz="0.0"
+                                             izz="0.0000163"/>
+  </inertial>
+  <visual>
+    <geometry><cylinder radius="0.01" length="0.06"/></geometry>
+    <origin xyz="0.0 0.0 0.0" rpy="1.5708 0.0 0.0"/>
+    <material name="Yellow"/>
+  </visual>
+  <collision>
+    <geometry><cylinder radius="0.01" length="0.06"/></geometry>
+    <origin xyz="0.0 0.0 0.0" rpy="1.5708 0.0 0.0"/>
+  </collision>
+</link>
+
+<link name="wheel_right_link">
+  <inertial>
+    <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+    <mass value="0.25"/>
+    <inertia ixx="0.000313" ixy="0.0" ixz="0.0"
+                            iyy="0.000175" iyz="0.0"
+                                           izz="0.000175"/>
+  </inertial>
+  <visual>
+    <geometry><cylinder radius="0.05" length="0.03"/></geometry>
+    <origin xyz="0.0 0.0 0.0" rpy="1.5708 0.0 0.0"/>
+    <material name="Black"/>
+  </visual>
+  <collision>
+    <geometry><cylinder radius="0.05" length="0.03"/></geometry>
+    <origin xyz="0.0 0.0 0.0" rpy="1.5708 0.0 0.0"/>
+  </collision>
+</link>
+
+<link name="wheel_left_link">
+  <inertial>
+    <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+    <mass value="0.25"/>
+    <inertia ixx="0.000313" ixy="0.0" ixz="0.0"
+                            iyy="0.000175" iyz="0.0"
+                                           izz="0.000175"/>
+  </inertial>
+  <visual>
+    <geometry><cylinder radius="0.05" length="0.03"/></geometry>
+    <origin xyz="0.0 0.0 0.0" rpy="1.5708 0.0 0.0"/>
+    <material name="Black"/>
+  </visual>
+  <collision>
+    <geometry><cylinder radius="0.05" length="0.03"/></geometry>
+    <origin xyz="0.0 0.0 0.0" rpy="1.5708 0.0 0.0"/>
+  </collision>
+</link>
+
+<link name="caster_cyl_link">
+  <inertial>
+    <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+    <mass value="0.03"/>
+    <inertia ixx="0.00000418" ixy="0.0" ixz="0.0"
+                              iyy="0.00000418" iyz="0.0"
+                                               izz="0.0000015"/>
+  </inertial>
+  <visual>
+    <geometry><cylinder radius="0.01" length="0.037"/></geometry>
+    <origin xyz="0.0 0.0 0.0" rpy="0 0.0 0.0"/>
+    <material name="Yellow"/>
+  </visual>
+  <collision>
+    <geometry><cylinder radius="0.01" length="0.037"/></geometry>
+    <origin xyz="0.0 0.0 0.0" rpy="0 0.0 0.0"/>
+  </collision>
+</link>
+
+<link name="caster_wheel_link">
+  <inertial>
+    <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+    <mass value="0.05"/>
+    <inertia ixx="0.000008" ixy="0.0" ixz="0.0"
+                            iyy="0.000008" iyz="0.0"
+                                           izz="0.000008"/>
+  </inertial>
+  <visual>
+    <geometry><sphere radius="0.02"/></geometry>
+    <origin xyz="0.0 0.0 0.0" rpy="0 0.0 0.0"/>
+    <material name="Black"/>
+  </visual>
+  <collision>
+    <geometry><sphere radius="0.02"/></geometry>
+    <origin xyz="0.0 0.0 0.0" rpy="0 0.0 0.0"/>
+  </collision>
+</link>
+
+<link name="lidar_link">
+  <inertial>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <mass value="0.1"/>
+    <inertia ixx="0.000001" ixy="0" ixz="0"
+                            iyy="0.000001" iyz="0"
+                                           izz="0.000001"/>
+  </inertial>
+  <visual>
+    <geometry><cylinder radius="0.04" length="0.04"/></geometry>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <material name="Black"/>
+  </visual>
+  <collision>
+    <geometry><cylinder radius="0.04" length="0.04"/></geometry>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </collision>
+</link>
+
+<!-- ================================================================ -->
+<!--  JOINTS — original positions preserved                           -->
+<!-- ================================================================ -->
+
+<joint name="base_footprint_joint" type="fixed">
+  <parent link="base_footprint"/>
+  <child link="base_link"/>
+  <origin xyz="0 0 0.05" rpy="0 0 0"/>
+</joint>
+
+<joint name="base_cyl1_joint" type="fixed">
+  <parent link="base_link"/>
+  <child link="cyl_right_link"/>
+  <origin xyz="-0.03 -0.13 0.05" rpy="0 0 0"/>
+</joint>
+
+<joint name="base_cyl2_joint" type="fixed">
+  <parent link="base_link"/>
+  <child link="cyl_left_link"/>
+  <origin xyz="-0.03 0.14 0.05" rpy="0 0 0"/>
+</joint>
+
+<joint name="base_wheel_right_joint" type="continuous">
+  <parent link="cyl_right_link"/>
+  <child link="wheel_right_link"/>
+  <origin xyz="0 -0.045 0" rpy="0 0 0"/>
+  <axis xyz="0 1 0"/>
+</joint>
+
+<joint name="base_wheel_left_joint" type="continuous">
+  <parent link="cyl_left_link"/>
+  <child link="wheel_left_link"/>
+  <origin xyz="0 0.045 0" rpy="0 0 0"/>
+  <axis xyz="0 1 0"/>
+</joint>
+
+<joint name="base_caster_joint" type="fixed">
+  <parent link="base_link"/>
+  <child link="caster_cyl_link"/>
+  <origin xyz="0.1 0.0 0.05" rpy="0 0 0"/>
+</joint>
+
+<joint name="caster_wheel_joint" type="continuous">
+  <parent link="caster_cyl_link"/>
+  <child link="caster_wheel_link"/>
+  <origin xyz="0 0 -0.033" rpy="0 0 0"/>
+  <axis xyz="1 0 0"/>
+</joint>
+
+<joint name="lidar_joint" type="fixed">
+  <parent link="base_link"/>
+  <child link="lidar_link"/>
+  <origin xyz="0.0 0.0 0.35" rpy="0 0 0"/>
+</joint>
+
+<!-- ================================================================ -->
+<!--  GZ SIM PLUGINS                                                   -->
+<!-- ================================================================ -->
+
+<gazebo>
+  <plugin
+    filename="ignition-gazebo-diff-drive-system"
+    name="ignition::gazebo::systems::DiffDrive">
+    <left_joint>base_wheel_left_joint</left_joint>
+    <right_joint>base_wheel_right_joint</right_joint>
+    <wheel_separation>0.36</wheel_separation>
+    <wheel_radius>0.05</wheel_radius>
+    <max_linear_acceleration>1.0</max_linear_acceleration>
+    <max_angular_acceleration>2.0</max_angular_acceleration>
+    <max_linear_velocity>0.5</max_linear_velocity>
+    <max_angular_velocity>1.0</max_angular_velocity>
+    <odom_publish_frequency>50</odom_publish_frequency>
+    <topic>/cmd_vel</topic>
+    <odom_topic>/model/cafe_robot/odometry</odom_topic>
+    <frame_id>odom</frame_id>
+    <child_frame_id>base_footprint</child_frame_id>
+    <publish_odom_tf>false</publish_odom_tf>
+  </plugin>
+
+  <plugin
+    filename="ignition-gazebo-joint-state-publisher-system"
+    name="ignition::gazebo::systems::JointStatePublisher">
+    <joint_name>base_wheel_right_joint</joint_name>
+    <joint_name>base_wheel_left_joint</joint_name>
+    <joint_name>caster_wheel_joint</joint_name>
+  </plugin>
+</gazebo>
+
+<gazebo reference="caster_wheel_link">
+  <mu1>0.0</mu1>
+  <mu2>0.0</mu2>
+  <kp>1000000.0</kp>
+  <kd>100.0</kd>
+  <maxContacts>1</maxContacts>
+  <minDepth>0.001</minDepth>
+</gazebo>
+
+<gazebo reference="wheel_right_link">
+  <mu1>1.5</mu1>
+  <mu2>1.5</mu2>
+  <kp>1000000.0</kp>
+  <kd>100.0</kd>
+  <maxContacts>3</maxContacts>
+  <minDepth>0.001</minDepth>
+</gazebo>
+
+<gazebo reference="wheel_left_link">
+  <mu1>1.5</mu1>
+  <mu2>1.5</mu2>
+  <kp>1000000.0</kp>
+  <kd>100.0</kd>
+  <maxContacts>3</maxContacts>
+  <minDepth>0.001</minDepth>
+</gazebo>
+
+<gazebo reference="lidar_link">
+  <sensor name="lidar" type="gpu_lidar">
+    <topic>/scan</topic>
+    <update_rate>10</update_rate>
+    <ray>
+      <scan>
+        <horizontal>
+          <samples>720</samples>
+          <resolution>1</resolution>
+          <min_angle>-3.14159</min_angle>
+          <max_angle>3.14159</max_angle>
+        </horizontal>
+      </scan>
+      <range>
+        <min>0.12</min>
+        <max>8.0</max>
+        <resolution>0.015</resolution>
+      </range>
+      <noise>
+        <type>gaussian</type>
+        <mean>0.0</mean>
+        <stddev>0.01</stddev>
+      </noise>
+    </ray>
+    <always_on>1</always_on>
+    <visualize>true</visualize>
+    <gz_frame_id>lidar_link</gz_frame_id>
+  </sensor>
+</gazebo>
+
+</robot>
